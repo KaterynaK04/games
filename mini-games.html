@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lage="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Міні гра</title>
+</head>
+<body>
+
+        <div class="game-section">
+            <h2 class="text-3xl font-bold mb-4">Міні-гра: Вгадай число</h2>
+            <p class="mb-4">Я загадав число від 1 до 100. Спробуй його вгадати!</p>
+            
+            <input type="number" id="guessInput" class="border rounded-lg p-2 text-lg mb-4 w-full sm:w-1/2 md:w-1/3" placeholder="Введіть число">
+            <button id="guessButton" class="bg-green-500 text-white font-bold py-2 px-6 rounded-full hover:bg-green-600 transition-colors">
+                Перевірити
+            </button>
+            <button id="restartButton" class="bg-red-500 text-white font-bold py-2 px-6 rounded-full hover:bg-red-600 transition-colors hidden">
+                Почати знову
+            </button>
+            <p id="message" class="mt-4 text-xl font-semibold"></p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Variables for the game
+    let randomNumber;
+    let guessCount = 0;
+    const guessInput = document.getElementById('guessInput');
+    const guessButton = document.getElementById('guessButton');
+    const restartButton = document.getElementById('restartButton');
+    const message = document.getElementById('message');
+
+    // Function to generate a new random number
+    function newGame() {
+        randomNumber = Math.floor(Math.random() * 100) + 1;
+        guessCount = 0;
+        message.textContent = '';
+        guessInput.value = '';
+        guessInput.disabled = false;
+        guessButton.disabled = false;
+        restartButton.classList.add('hidden');
+    }
+
+    // Function to handle the user's guess
+    function checkGuess() {
+        const userGuess = Number(guessInput.value.trim());
+
+        if (isNaN(userGuess)  userGuess < 1  userGuess > 100) {
+            message.textContent = 'Будь ласка, введіть число від 1 до 100.';
+            return;
+        }
+
+        guessCount++;
+        if (userGuess === randomNumber) {
+            message.textContent = Вітаємо! Ви вгадали число ${randomNumber} за ${guessCount} спроб!;
+            guessInput.disabled = true;
+            guessButton.disabled = true;
+            restartButton.classList.remove('hidden');
+        } else if (userGuess < randomNumber) {
+            message.textContent = 'Більше!';
+        } else {
+            message.textContent = 'Менше!';
+        }
+    }
+
+    // Event listeners
+    guessButton.addEventListener('click', checkGuess);
+    restartButton.addEventListener('click', newGame);
+
+    // Allow pressing Enter in input field
+    guessInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+            checkGuess();
+        }
+    });
+
+    // Initial game start
+    newGame();
+
+    // Page navigation logic
+    function showPage(pageId) {
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => page.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        if (pageId === 'page2') {
+            newGame(); // Reset the game when navigating to the game page
+        }
+    }
+</script>
+
+
+</body>
+</html>
